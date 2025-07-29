@@ -1,10 +1,10 @@
 package snw.rfm.api.game.extra;
 
 import org.jetbrains.annotations.Nullable;
-import snw.rfm.api.abc.Position;
+import snw.rfm.api.abc.BlockPos;
 
 public interface AbandonBlockLocationProvider {
-    @Nullable Position getAbandonBlockLocation();
+    @Nullable BlockPos getAbandonBlockLocation();
 
-    void setAbandonBlockLocation(@Nullable Position location);
+    void setAbandonBlockLocation(@Nullable BlockPos location);
 }

@@ -15,7 +15,7 @@ public final class BukkitABCs {
         return world == null ? null : new BukkitLevel(world);
     }
     
-    public static @Nullable Position fromBukkitOrNull(@Nullable Location bukkit) {
+    public static @Nullable Position fromBukkitToPositionOrNull(@Nullable Location bukkit) {
         if (bukkit == null) {
             return null;
         }
@@ -25,6 +25,18 @@ public final class BukkitABCs {
         final double z = bukkit.getZ();
         final Vec3D pos = new Vec3D(x, y, z);
         return new Position(level, pos);
+    }
+
+    public static @Nullable BlockPos fromBukkitToBlockPosOrNull(@Nullable Location bukkit) {
+        if (bukkit == null) {
+            return null;
+        }
+        final ILevel level = fromBukkitOrNull(bukkit.getWorld());
+        final int x = bukkit.getBlockX();
+        final int y = bukkit.getBlockY();
+        final int z = bukkit.getBlockZ();
+        final IntVec3D pos = new IntVec3D(x, y, z);
+        return new BlockPos(level, pos);
     }
 
     public static @Nullable World toBukkitOrNull(@Nullable ILevel level) {
@@ -47,12 +59,28 @@ public final class BukkitABCs {
         return null;
     }
 
+    public static @Nullable Location toBukkitOrNull(@Nullable BlockPos abc) {
+        if (abc != null) {
+            final World world = toBukkitOrNull(abc.level());
+            final IntVec3D position = abc.position();
+            final int x = position.x();
+            final int y = position.y();
+            final int z = position.z();
+            return new Location(world, x, y, z);
+        }
+        return null;
+    }
+
     public static @Nullable ILevel fromBukkitOrFail(@Nullable World world) {
         return world == null ? null : requireNonNull(fromBukkitOrNull(world), "Invalid level");
     }
 
-    public static @Nullable Position fromBukkitOrFail(@Nullable Location bukkit) {
-        return bukkit == null ? null : requireNonNull(fromBukkitOrNull(bukkit), "Invalid position");
+    public static @Nullable Position fromBukkitToPositionOrFail(@Nullable Location bukkit) {
+        return bukkit == null ? null : requireNonNull(fromBukkitToPositionOrNull(bukkit), "Invalid position");
+    }
+
+    public static @Nullable BlockPos fromBukkitToBlockPosOrFail(@Nullable Location bukkit) {
+        return bukkit == null ? null : requireNonNull(fromBukkitToBlockPosOrNull(bukkit), "Invalid position");
     }
 
     public static @Nullable World toBukkitOrFail(@Nullable ILevel level) {
@@ -60,6 +88,10 @@ public final class BukkitABCs {
     }
 
     public static @Nullable Location toBukkitOrFail(@Nullable Position abc) {
+        return abc == null ? null : requireNonNull(toBukkitOrNull(abc), "Invalid position");
+    }
+
+    public static @Nullable Location toBukkitOrFail(@Nullable BlockPos abc) {
         return abc == null ? null : requireNonNull(toBukkitOrNull(abc), "Invalid position");
     }
 
