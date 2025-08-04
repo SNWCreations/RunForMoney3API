@@ -32,11 +32,6 @@ public interface ITimer extends Freezable {
 
     void clearViewers();
 
-    @Override
-    default boolean isFrozen() {
-        return getStatus() == Status.PAUSED;
-    }
-
     String getIdentifier();
 
     enum Status {
