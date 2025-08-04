@@ -9,6 +9,8 @@ public interface GameInitialDataProvider {
 
     @NonNull OptionalInt getHunterReleaseTime();
 
+    int getMoneyPerSecond();
+
     boolean isNoStopWhenAllOut();
 
     boolean isStartTimerAfterHunterRelease();
@@ -22,6 +24,8 @@ public interface GameInitialDataProvider {
 
         void setHunterReleaseTime(Integer hunterReleaseTime);
 
+        void setMoneyPerSecond(int moneyPerSecond);
+
         void setNoStopWhenAllOut(boolean noStopWhenAllOut);
 
         void setStartTimerAfterHunterRelease(boolean startTimerAfterHunterRelease);
@@ -31,7 +35,7 @@ public interface GameInitialDataProvider {
         void copyFrom(GameInitialDataProvider other);
     }
 
-    record Immutable(OptionalInt gameTime, OptionalInt hunterReleaseTime, boolean noStopWhenAllOut, boolean startTimerAfterHunterRelease, boolean recordingMode) implements GameInitialDataProvider {
+    record Immutable(OptionalInt gameTime, OptionalInt hunterReleaseTime, int moneyPerSecond, boolean noStopWhenAllOut, boolean startTimerAfterHunterRelease, boolean recordingMode) implements GameInitialDataProvider {
         @Override
         public @NonNull OptionalInt getGameTime() {
             return gameTime();
@@ -40,6 +44,11 @@ public interface GameInitialDataProvider {
         @Override
         public @NonNull OptionalInt getHunterReleaseTime() {
             return hunterReleaseTime();
+        }
+
+        @Override
+        public int getMoneyPerSecond() {
+            return moneyPerSecond();
         }
 
         @Override
