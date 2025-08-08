@@ -3,6 +3,7 @@ package snw.rfm.api.game;
 import org.jetbrains.annotations.ApiStatus;
 import snw.rfm.api.game.extra.ExtraObjectStorage;
 import snw.rfm.api.game.hook.GameHooks;
+import snw.rfm.api.game.init.GameInitialDataProvider;
 import snw.rfm.api.game.listener.GameEventListener;
 import snw.rfm.api.game.logic.IGameOptions;
 import snw.rfm.api.game.logic.IGameLogicSet;
@@ -64,6 +65,8 @@ public interface IGame extends Freezable, Tickable {
     AbandonHandler getAbandonHandler();
 
     GameVariables getVariables();
+
+    GameInitialDataProvider getInitialDataProvider();
 
     IGameLogicSet getLogicSet();
 
