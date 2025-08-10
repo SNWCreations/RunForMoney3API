@@ -2,6 +2,7 @@ package snw.rfm.api.game.init;
 
 import lombok.NonNull;
 
+import java.math.BigInteger;
 import java.util.OptionalInt;
 
 public interface GameInitialDataProvider {
@@ -9,7 +10,7 @@ public interface GameInitialDataProvider {
 
     @NonNull OptionalInt getHunterReleaseTime();
 
-    int getMoneyPerSecond();
+    BigInteger getMoneyPerSecond();
 
     boolean isNoStopWhenAllOut();
 
@@ -24,7 +25,7 @@ public interface GameInitialDataProvider {
 
         void setHunterReleaseTime(Integer hunterReleaseTime);
 
-        void setMoneyPerSecond(int moneyPerSecond);
+        void setMoneyPerSecond(BigInteger moneyPerSecond);
 
         void setNoStopWhenAllOut(boolean noStopWhenAllOut);
 
@@ -35,7 +36,7 @@ public interface GameInitialDataProvider {
         void copyFrom(GameInitialDataProvider other);
     }
 
-    record Immutable(OptionalInt gameTime, OptionalInt hunterReleaseTime, int moneyPerSecond, boolean noStopWhenAllOut, boolean startTimerAfterHunterRelease, boolean recordingMode) implements GameInitialDataProvider {
+    record Immutable(OptionalInt gameTime, OptionalInt hunterReleaseTime, BigInteger moneyPerSecond, boolean noStopWhenAllOut, boolean startTimerAfterHunterRelease, boolean recordingMode) implements GameInitialDataProvider {
         @Override
         public @NonNull OptionalInt getGameTime() {
             return gameTime();
@@ -47,7 +48,7 @@ public interface GameInitialDataProvider {
         }
 
         @Override
-        public int getMoneyPerSecond() {
+        public BigInteger getMoneyPerSecond() {
             return moneyPerSecond();
         }
 
