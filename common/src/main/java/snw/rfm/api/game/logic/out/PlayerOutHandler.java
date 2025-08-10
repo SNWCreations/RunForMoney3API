@@ -11,6 +11,8 @@ public interface PlayerOutHandler {
 
     boolean isOutQueued(IGamePlayer who);
 
+    long getBeforeAutoOutTicks(IGamePlayer who) throws IllegalStateException;
+
     boolean out(IGamePlayer who, boolean broadcast);
 
     boolean isOut(IGamePlayer who);
