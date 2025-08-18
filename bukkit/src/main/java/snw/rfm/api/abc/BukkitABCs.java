@@ -23,8 +23,10 @@ public final class BukkitABCs {
         final double x = bukkit.getX();
         final double y = bukkit.getY();
         final double z = bukkit.getZ();
+        final float yaw = bukkit.getYaw();
+        final float pitch = bukkit.getPitch();
         final Vec3D pos = new Vec3D(x, y, z);
-        return new Position(level, pos);
+        return new Position(level, pos, yaw, pitch);
     }
 
     public static @Nullable BlockPos fromBukkitToBlockPosOrNull(@Nullable Location bukkit) {
