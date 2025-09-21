@@ -7,5 +7,5 @@ import java.util.Optional;
 
 @ApiStatus.NonExtendable
 public interface IGameTeamManager {
-    Optional<IGameTeam> getTeam(@NonNull String key);
+    Optional<? extends IGameTeam> getTeam(@NonNull String key);
 }

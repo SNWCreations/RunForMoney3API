@@ -4,7 +4,7 @@ import java.util.Optional;
 
 public interface GamePlayerCategoryRegistry<T extends GamePlayerCategory> {
 
-    Optional<T> get(String key);
+    Optional<? extends T> get(String key);
 
     // register is maintained by implementations
 
