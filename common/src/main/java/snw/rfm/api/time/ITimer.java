@@ -34,6 +34,9 @@ public interface ITimer extends Freezable {
 
     String getIdentifier();
 
+    // Return true if this timer is running on async schedulers, false if on main thread
+    boolean isAsync();
+
     enum Status {
         INACTIVE,
         SCHEDULED_TO_START,
