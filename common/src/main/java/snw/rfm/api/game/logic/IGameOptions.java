@@ -4,4 +4,8 @@ public interface IGameOptions {
     boolean isHunterFasterSprintEnabled();
 
     void setHunterFasterSprintEnabled(boolean value);
+
+    boolean isCancelDamageIfNotHunt();
+
+    void setCancelDamageIfNotHunt(boolean value);
 }
