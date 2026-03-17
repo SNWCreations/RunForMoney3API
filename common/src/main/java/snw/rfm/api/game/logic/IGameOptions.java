@@ -8,4 +8,8 @@ public interface IGameOptions {
     boolean isCancelDamageIfNotHunt();
 
     void setCancelDamageIfNotHunt(boolean value);
+
+    boolean isCancelOrZeroDamageAfterHunt(); // true -> cancel, false -> damage = 0
+
+    void setCancelOrZeroDamageAfterHunt(boolean value);
 }
