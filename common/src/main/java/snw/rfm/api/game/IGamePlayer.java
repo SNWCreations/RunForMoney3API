@@ -1,6 +1,8 @@
 package snw.rfm.api.game;
 
 import org.jetbrains.annotations.ApiStatus;
+import snw.rfm.api.game.options.IGamePlayerGlobalOptions;
+import snw.rfm.api.game.options.IGamePlayerInGameOptions;
 import snw.rfm.api.game.teaming.GamePlayerGroup;
 
 import java.util.Optional;
@@ -18,6 +20,11 @@ public interface IGamePlayer {
 
     // Empty optional is returned if the player is not in any game
     Optional<? extends GamePlayerAbilities> getAbilities();
+
+    // Empty optional is returned if the player is not in any game
+    Optional<? extends IGamePlayerInGameOptions> getInGameOptions();
+
+    IGamePlayerGlobalOptions getGlobalOptions();
 
     Optional<String> getName();
 
