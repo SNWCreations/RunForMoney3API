@@ -14,6 +14,7 @@ import snw.rfm.api.game.stat.IGameStatManager;
 import snw.rfm.api.game.teaming.IGamePlayerGroupManager;
 import snw.rfm.api.game.variables.GameVariables;
 import snw.rfm.api.interfaces.Freezable;
+import snw.rfm.api.interfaces.Lifecycle;
 import snw.rfm.api.interfaces.Tickable;
 import snw.rfm.api.task.ITaskManager;
 import snw.rfm.api.time.ITimerManager;
@@ -23,7 +24,7 @@ import java.util.List;
 import java.util.Set;
 
 @ApiStatus.NonExtendable
-public interface IGame extends Freezable, Tickable {
+public interface IGame extends Lifecycle, Freezable, Tickable {
     void end(Collection<? extends IGamePlayer> winners);
 
     void stop(boolean serverStopping) throws IllegalStateException;
